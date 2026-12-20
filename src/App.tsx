@@ -4,6 +4,7 @@ import { AboutPage } from './pages/AboutPage.tsx'
 import { ArticlePage } from './pages/ArticlePage.tsx'
 import { AskPage } from './pages/AskPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
+import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { SearchPage } from './pages/SearchPage.tsx'
 import { SourcesPage } from './pages/SourcesPage.tsx'
 import { TopicsPage } from './pages/TopicsPage.tsx'
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="ask" element={<AskPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="sources" element={<SourcesPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   )

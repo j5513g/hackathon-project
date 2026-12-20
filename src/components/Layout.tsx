@@ -1,4 +1,6 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { useEffect } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { site } from '../site.ts'
 
 const nav = [
   { to: '/topics', label: 'Topics' },
@@ -7,12 +9,25 @@ const nav = [
   { to: '/about', label: 'About' },
 ]
 
+function useScrollToHash() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (hash) {
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }, [pathname, hash])
+}
+
 export function Layout() {
+  useScrollToHash()
+
   return (
     <div className="shell">
       <header className="topbar">
         <NavLink to="/" className="wordmark" end>
-          Money questions
+          {site.name}
         </NavLink>
         <nav className="nav" aria-label="Primary">
           {nav.map((item) => (
@@ -24,10 +39,14 @@ export function Layout() {
       </header>
       <Outlet />
       <footer className="footer">
-        <NavLink to="/sources">Sources</NavLink>
+        <NavLink to="/sources" end>
+          Sources
+        </NavLink>
         <NavLink to="/sources#disclaimer">Disclaimer</NavLink>
-        <span className="placeholder">[email or form URL]</span>
-        <span className="placeholder">[repo URL]</span>
+        <a href={site.contactHref}>{site.contactLabel}</a>
+        <a href={site.githubHref} target="_blank" rel="noreferrer">
+          {site.githubLabel}
+        </a>
       </footer>
     </div>
   )

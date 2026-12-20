@@ -166,7 +166,7 @@ h2 {
   font-size: 0.875rem;
 }
 
-.footer a,
-.placeholder {
+
+.footer a {
   color: var(--muted);
 }
