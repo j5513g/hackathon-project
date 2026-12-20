@@ -1,0 +1,20 @@
+[
+  { "question": "How do I start making a budget?", "expected": "what-is-a-budget" },
+  { "question": "How much should I keep in an emergency fund?", "expected": "what-is-a-budget" },
+  { "question": "My spending is more than I earn each month, what should I cut?", "expected": "what-is-a-budget" },
+  { "question": "What affects my credit score?", "expected": "how-credit-works" },
+  { "question": "Is it bad to only pay the minimum on my card?", "expected": "how-credit-works" },
+  { "question": "Avalanche or snowball, which way should I pay off debt?", "expected": "how-credit-works" },
+  { "question": "Should I get a federal or private student loan?", "expected": "student-loans" },
+  { "question": "What does capitalized interest mean?", "expected": "student-loans" },
+  { "question": "How do I apply for grants for college?", "expected": "student-loans" },
+  { "question": "Why is my paycheck smaller than I expected?", "expected": "paycheck-and-taxes" },
+  { "question": "How do I fill out a W-4?", "expected": "paycheck-and-taxes" },
+  { "question": "Do I need to file taxes on money from tutoring?", "expected": "paycheck-and-taxes" },
+  { "question": "How does compound interest grow my money?", "expected": "how-investing-works" },
+  { "question": "What is an index fund?", "expected": "how-investing-works" },
+  { "question": "Can I start investing with only a little money?", "expected": "how-investing-works" },
+  { "question": "I got a text about a missed package delivery fee, is it real?", "expected": "money-scams" },
+  { "question": "Someone wants me to pay with gift cards", "expected": "money-scams" },
+  { "question": "I gave my bank login to a fake website, what now?", "expected": "money-scams" }
+]

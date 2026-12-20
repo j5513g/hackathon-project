@@ -1,4 +1,7 @@
 :root {
+  /* Motion, after wise.com (UI) and dwell.au (reveals) */
+  --ease-ui: cubic-bezier(0.8, 0.05, 0.2, 0.95);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
   --paper: #f5f1e8;
   --surface: #ffffff;
   --ink: #1c2b24;
@@ -307,19 +310,6 @@ select {
   min-width: 0;
 }
 
-/* Trust strip */
-.trust-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  margin: 2.5rem 0 0;
-  padding: 0.9rem 1.25rem;
-  list-style: none;
-  background: var(--surface);
-  border-left: 4px solid var(--highlight);
-  font-size: 0.9rem;
-}
-
 /* Topic cards */
 .topic-card {
   display: flex;
@@ -372,10 +362,6 @@ select {
 }
 
 /* Calculator */
-.calculator {
-  margin-top: 3rem;
-}
-
 .calc-fields {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
@@ -485,4 +471,236 @@ select {
 
 .source-group {
   margin-top: 1.25rem;
+}
+
+/* ---------- Motion and flow ---------- */
+
+/* Trust marquee: scrolls right, pauses on hover */
+.marquee {
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 45s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marquee-group li {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0;
+  white-space: nowrap;
+}
+
+.marquee-group li::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 1.75rem;
+  border-radius: 50%;
+  background: var(--highlight);
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Scroll reveals (classes added by useReveal) */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.6s cubic-bezier(0.45, 0, 0.55, 1),
+    transform 0.9s var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero */
+.hero {
+  padding: 1.5rem 0 0.5rem;
+}
+
+.hero-art circle {
+  animation: drift 7s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-art circle:nth-child(2) {
+  animation-duration: 9s;
+  animation-direction: alternate-reverse;
+}
+
+.hero-art circle:nth-child(3) {
+  animation-duration: 6s;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(6px, -8px) scale(1.04);
+  }
+}
+
+/* Hover: lift cards, ease colours */
+.card,
+.button,
+.chip {
+  transition:
+    transform 0.35s var(--ease-ui),
+    box-shadow 0.35s var(--ease-ui),
+    background-color 0.35s var(--ease-ui),
+    border-color 0.35s var(--ease-ui),
+    color 0.35s var(--ease-ui);
+}
+
+.topic-card:hover,
+.article-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+/* Equal-height cards inside reveal wrappers */
+.grid > [data-reveal] > .card {
+  height: 100%;
+}
+
+/* Calculator bar (bars grow like wise.com's comparison bars) */
+.calc-bar {
+  display: flex;
+  height: 14px;
+  margin: 0.25rem 0 0.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.calc-bar span {
+  flex-basis: 0;
+  transition: flex-grow 0.6s var(--ease-out-expo);
+}
+
+.calc-bar-principal,
+.swatch-principal {
+  background: var(--accent);
+}
+
+.calc-bar-interest,
+.swatch-interest {
+  background: var(--highlight);
+}
+
+.calc-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.swatch-interest {
+  margin-left: 0.9rem;
+}
+
+/* Closing "Ask" band */
+.page > .ask-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: 4rem;
+  padding: 2rem 2.25rem;
+  border-radius: 20px;
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.ask-band p {
+  margin: 0;
+  max-width: 34rem;
+}
+
+.button-light {
+  background: var(--surface);
+  border-color: var(--surface);
+  color: var(--accent);
+}
+
+.button-light:hover {
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero-art circle {
+    animation: none;
+  }
+  .marquee-track {
+    width: auto;
+  }
+  .marquee-group + .marquee-group {
+    display: none;
+  }
+  .marquee-group {
+    flex-wrap: wrap;
+    padding: 0 1.25rem;
+  }
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card,
+  .button,
+  .chip,
+  .calc-bar span {
+    transition: none;
+  }
+  .topic-card:hover,
+  .article-card:hover,
+  .button:hover {
+    transform: none;
+  }
+}
+
+.page > .hero {
+  margin-top: 0;
 }

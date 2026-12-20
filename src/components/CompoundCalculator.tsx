@@ -35,7 +35,7 @@ export function CompoundCalculator() {
   const total = futureValue(p, r, y, perYear)
 
   return (
-    <section className="card calculator" aria-labelledby={`${id}-title`}>
+    <div className="card calculator" role="group" aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`}>Compound interest calculator</h2>
       <div className="calc-fields">
         <label>
@@ -61,6 +61,14 @@ export function CompoundCalculator() {
           </select>
         </label>
       </div>
+      <div className="calc-bar" aria-hidden="true">
+        <span className="calc-bar-principal" style={{ flexGrow: p }} />
+        <span className="calc-bar-interest" style={{ flexGrow: Math.max(total - p, 0) }} />
+      </div>
+      <p className="calc-legend meta" aria-hidden="true">
+        <span className="swatch swatch-principal" /> Starting amount
+        <span className="swatch swatch-interest" /> Interest earned
+      </p>
       <p className="calc-result" aria-live="polite">
         After {y} {y === 1 ? 'year' : 'years'}: <strong>{money.format(total)}</strong>
         <span className="meta"> ({money.format(total - p)} in interest)</span>
@@ -69,6 +77,6 @@ export function CompoundCalculator() {
         An illustration, not a promise. Real returns change every year and can be negative. See{' '}
         <Link to="/articles/how-investing-works">how investing works</Link>.
       </p>
-    </section>
+    </div>
   )
 }

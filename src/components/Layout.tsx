@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { site } from '../site.ts'
+import { useReveal } from '../useReveal.ts'
+import { TrustMarquee } from './TrustMarquee.tsx'
 
 const nav = [
   { to: '/topics', label: 'Topics' },
@@ -22,6 +24,7 @@ function useScrollToHash() {
 
 export function Layout() {
   useScrollToHash()
+  useReveal()
 
   return (
     <div className="shell">
@@ -37,6 +40,7 @@ export function Layout() {
           ))}
         </nav>
       </header>
+      <TrustMarquee />
       <Outlet />
       <footer className="footer">
         <NavLink to="/sources" end>
