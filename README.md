@@ -16,7 +16,7 @@ A student-facing personal financial literacy website for high school and college
 
 ## Status
 
-Planning. The plan lives in Notion. Articles: Jia writes 1 to 2 style-guide articles, drafts are produced for the rest, and Jia reviews every article.
+Planning. Currently drafting articles in Notion, along with a website outline there too.
 
 ## Repo layout
 
