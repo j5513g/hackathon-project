@@ -1,2 +1,49 @@
-# hackathon-project
+# Money questions (placeholder name)
 
+Student finance site. Six articles, one per topic. Answers come from those articles first, then an allowlist. No accounts. Not personal advice.
+
+Unspecified items use placeholders below. Replace them before the demo.
+
+## Placeholders
+
+| Item | Value for now |
+| --- | --- |
+| Site name | Money questions |
+| Domain | localhost |
+| About | [Name], a student who codes as a hobby. [1–2 sentences on why.] |
+| Contact | [email or form URL] |
+| Photo | none |
+| GitHub | [repo URL] |
+| Host | free static host + free Node host (pick at step 6) |
+| API framework | Fastify |
+| Reading level | `standard` on all six. No `simple` variants yet. |
+| Images | topic icons and hero are CSS/SVG placeholders |
+
+## Corpus
+
+| slug | topic | title |
+| --- | --- | --- |
+| what-is-a-budget | budgeting and saving | What is a budget, and why should I have one? |
+| how-credit-works | credit and debt | How does credit work, and how do I pay off debt? |
+| student-loans | student money | How do student loans work, and how much should I borrow? |
+| paycheck-and-taxes | earning and taxes | What happens to my paycheck, and do I have to file taxes? |
+| how-investing-works | investing | How does investing work, and where do I start? |
+| money-scams | scams | How do I spot a money scam, and what do I do if I fall for one? |
+
+Related links already in the text: student loans → budget, investing → budget. Other related pairs: credit ↔ student loans, paycheck ↔ budget, scams ↔ credit.
+
+Style: `content/style-guide.md`. Source of truth: the six pages under the Notion plan.
+
+## Six steps
+
+1. **Content files.** Copy the six Notion articles into `content/articles/*.md` with frontmatter: `title`, `slug`, `topic`, `reading_level`, `summary`, `sources`, `related`. Keep each disclaimer. Confirm each has a `.gov` or `.edu` source (all six do).
+
+2. **App shell.** Vite + React + TypeScript. Routes: `/`, `/topics`, `/articles/:slug`, `/search`, `/ask`, `/about`, `/sources`. Nav: Topics, Ask, Search, About. Footer: Sources, Disclaimer, [contact], [GitHub]. Palette and fonts from the Notion doc (paper `#f5f1e8`, ink `#1c2b24`, accent `#2f7d5b`, highlight `#e9b44c`, Fraunces + Inter).
+
+3. **Pages from local articles.** Home: headline “money questions, answered.”, search, Ask button, compound-interest calculator (default $10,000 at 5%, monthly, matching article 5), six topic cards, three comparison tables (credit vs debit, federal vs private loan, saving vs investing), three featured cards (budget, credit, scams), trust strip. Topics: filter by the six topics (reading-level filter stays, only `standard` exists). Article page: title, reading time, summary, body, sources, related, “ask about this article.”
+
+4. **Retrieval API.** Fastify. Supabase Postgres + pgvector + full-text. Chunk and embed with Gemini. Hybrid search must put the right article in the top 3. Chat history stays in the browser.
+
+5. **Answer and tutor modes.** If retrieval is weak, Gemini Google Search grounding limited in code to `.gov`, `.edu`, consumerfinance.gov, studentaid.gov, investor.gov, and labeled “outside the site.” Every answer: disclaimer, citations, article cards when a site article was used. Refuse personalized financial, tax, or investment advice. Slide-out panel on every page plus `/ask`.
+
+6. **Check and demo.** 12–18 questions (2–3 per article) with an expected article. Record hit rate and whether citations match. Fix the worst misses. Deploy. Demo script: question the site can answer from an article, then one that falls back to an allowlisted source, then the “not personal advice” limit. About three minutes.
