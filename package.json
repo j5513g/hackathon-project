@@ -10,9 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "marked": "^18.4.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.8"
+    "react-router-dom": "^7.18.8",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

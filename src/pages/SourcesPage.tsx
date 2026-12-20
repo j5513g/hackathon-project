@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom'
+import { articles } from '../content/articles.ts'
+
 const allowlist = [
   '.gov',
   '.edu',
@@ -20,6 +23,23 @@ export function SourcesPage() {
           <li key={source}>{source}</li>
         ))}
       </ul>
+      <h2 className="section-gap">Sources used in the articles</h2>
+      {articles.map((a) => (
+        <section key={a.slug} className="source-group">
+          <h3>
+            <Link to={`/articles/${a.slug}`}>{a.title}</Link>
+          </h3>
+          <ul className="source-list">
+            {a.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noreferrer">
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       <section className="disclaimer" id="disclaimer">
         <h2>Disclaimer</h2>
         <p>
