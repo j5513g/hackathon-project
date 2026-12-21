@@ -74,13 +74,12 @@ export async function hybridSearch(query: string, limit = 5) {
     score: Number(r.score),
   }))
 
-  // Article score = best chunk score plus a little for each extra matching chunk.
+  // Article score = its best chunk. Adding up chunks would favor longer articles.
   const meta = await articleMeta()
   const bySlug = new Map<string, ArticleHit>()
   for (const c of chunks) {
     const hit = bySlug.get(c.slug)
     if (hit) {
-      hit.score += c.score * 0.25
       hit.similarity = Math.max(hit.similarity, c.similarity)
     } else {
       const m = meta.get(c.slug)
