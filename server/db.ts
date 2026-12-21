@@ -14,9 +14,23 @@ export function getPool() {
       // Supabase requires TLS; its certificate chain isn't in Node's default store.
       ssl: local ? false : { rejectUnauthorized: false },
       max: 5,
+      connectionTimeoutMillis: 10_000,
     })
+    // Supabase can drop idle connections. Without a listener that would crash the server.
+    pool.on('error', (err) => console.warn('Idle database connection dropped:', err.message))
   }
   return pool
+}
+
+/** Runs a read-only query, once more if the connection was dropped. */
+export async function readQuery(sql: string, params: unknown[] = []) {
+  try {
+    return await getPool().query(sql, params)
+  } catch (err) {
+    // Errors from Postgres itself have a severity; the rest are connection problems.
+    if (err instanceof Error && 'severity' in err) throw err
+    return getPool().query(sql, params)
+  }
 }
 
 /** Formats a JS array as a pgvector literal. */

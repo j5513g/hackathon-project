@@ -7,6 +7,9 @@ export const config = {
   databaseUrl: process.env.DATABASE_URL ?? '',
   geminiApiKey: process.env.GEMINI_API_KEY ?? '',
   embedModel: process.env.GEMINI_EMBED_MODEL ?? 'gemini-embedding-001',
+  chatModel: process.env.GEMINI_CHAT_MODEL ?? 'gemini-3.5-flash-lite',
+  /** Used once when the main chat model is overloaded or too slow. */
+  chatFallbackModel: process.env.GEMINI_CHAT_FALLBACK_MODEL ?? 'gemini-3.1-flash-lite',
   /** Comma-separated origins allowed to call the API from another host (step 6). */
   corsOrigins: (process.env.CORS_ORIGIN ?? '').split(',').map((s) => s.trim()).filter(Boolean),
 }

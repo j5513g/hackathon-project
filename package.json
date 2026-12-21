@@ -11,10 +11,14 @@
     "api": "node --env-file-if-exists=.env --watch server/index.ts",
     "db:setup": "node --env-file-if-exists=.env server/scripts/setup-db.ts",
     "ingest": "node --env-file-if-exists=.env server/scripts/ingest.ts",
-    "eval:search": "node --env-file-if-exists=.env server/scripts/eval-search.ts"
+    "eval:search": "node --env-file-if-exists=.env server/scripts/eval-search.ts",
+    "check:pages": "node server/scripts/check-pages.ts",
+    "eval:ask": "node --env-file-if-exists=.env server/scripts/eval-ask.ts",
+    "test": "node --test \"server/**/*.test.ts\""
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
+    "@fastify/rate-limit": "^11.3.1",
     "@google/genai": "^3.12.0",
     "fastify": "^5.12.10",
     "marked": "^18.4.2",

@@ -1,13 +1,6 @@
+import { allowlist } from '../content/allowlist.ts'
 import { Link } from 'react-router-dom'
 import { articles } from '../content/articles.ts'
-
-const allowlist = [
-  '.gov',
-  '.edu',
-  'consumerfinance.gov',
-  'studentaid.gov',
-  'investor.gov',
-]
 
 export function SourcesPage() {
   return (

@@ -1,7 +1,10 @@
 import cors from '@fastify/cors'
+import rateLimit from '@fastify/rate-limit'
 import Fastify from 'fastify'
+import { ask, type AskInput } from './ask.ts'
 import { config, missingConfig } from './config.ts'
 import { getPool } from './db.ts'
+import { isBusy } from './gemini.ts'
 import { hybridSearch } from './search.ts'
 
 export async function buildApp() {
@@ -12,6 +15,8 @@ export async function buildApp() {
   if (config.corsOrigins.length) {
     await app.register(cors, { origin: config.corsOrigins, methods: ['GET', 'POST'] })
   }
+
+  await app.register(rateLimit, { global: false })
 
   app.get('/api/health', async () => {
     const missing = missingConfig()
@@ -52,6 +57,55 @@ export async function buildApp() {
       } catch (err) {
         req.log.error(err)
         return reply.code(502).send({ error: 'Search failed' })
+      }
+    },
+  )
+
+  app.post<{ Body: AskInput }>(
+    '/api/ask',
+    {
+      // Each question costs up to three Gemini calls.
+      config: { rateLimit: { max: 15, timeWindow: '1 minute' } },
+      schema: {
+        body: {
+          type: 'object',
+          required: ['question'],
+          additionalProperties: false,
+          properties: {
+            question: { type: 'string', minLength: 1, maxLength: 1000 },
+            mode: { type: 'string', enum: ['answer', 'tutor'], default: 'answer' },
+            articleSlug: { type: 'string', maxLength: 100 },
+            history: {
+              type: 'array',
+              maxItems: 8,
+              default: [],
+              items: {
+                type: 'object',
+                required: ['role', 'text'],
+                additionalProperties: false,
+                properties: {
+                  role: { type: 'string', enum: ['user', 'assistant'] },
+                  text: { type: 'string', maxLength: 4000 },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    async (req, reply) => {
+      const missing = missingConfig()
+      if (missing.length) {
+        return reply.code(503).send({ error: `The assistant is not configured (missing ${missing.join(', ')})` })
+      }
+      const question = req.body.question.trim()
+      if (!question) return reply.code(400).send({ error: 'Empty question' })
+      try {
+        return await ask({ ...req.body, question })
+      } catch (err) {
+        req.log.error(err)
+        if (isBusy(err)) return reply.code(503).send({ error: 'busy' })
+        return reply.code(502).send({ error: 'The assistant could not answer' })
       }
     },
   )

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { useChat } from '../chat/context.ts'
 import { ArticleCard } from '../components/ArticleCard.tsx'
 import { articleBySlug } from '../content/articles.ts'
 import { topicByName } from '../content/topics.ts'
@@ -8,6 +9,7 @@ import { NotFoundPage } from './NotFoundPage.tsx'
 
 export function ArticlePage() {
   const article = articleBySlug(useParams().slug)
+  const { setPanelOpen } = useChat()
 
   useEffect(() => {
     if (!article) return
@@ -36,9 +38,9 @@ export function ArticlePage() {
       {/* Body HTML comes from our own markdown files in content/articles. */}
       <div className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
 
-      <Link to={`/ask?article=${article.slug}`} className="button">
+      <button type="button" className="button" onClick={() => setPanelOpen(true)}>
         Ask about this article
-      </Link>
+      </button>
 
       <section className="article-sources" aria-labelledby="sources-title">
         <h2 id="sources-title">Sources</h2>

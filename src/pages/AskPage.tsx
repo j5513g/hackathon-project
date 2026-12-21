@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom'
+import { Chat } from '../chat/Chat.tsx'
 import { articleBySlug } from '../content/articles.ts'
 
 export function AskPage() {
@@ -8,14 +9,11 @@ export function AskPage() {
     <main className="page">
       <p className="kicker">Assistant</p>
       <h1>Ask</h1>
-      {article && (
-        <p className="card">
-          Asking about: <Link to={`/articles/${article.slug}`}>{article.title}</Link>
-        </p>
-      )}
       <p className="lede">
-        Answers will come from the site articles first, then an allowlist.
+        Answers come from the articles on this site first, then from official{' '}
+        <Link to="/sources">.gov and .edu sources</Link>.
       </p>
+      <Chat articleSlug={article?.slug} />
     </main>
   )
 }

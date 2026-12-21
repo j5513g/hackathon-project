@@ -1,5 +1,5 @@
 import { embedQuery } from './embed.ts'
-import { getPool, toVector } from './db.ts'
+import { readQuery, toVector } from './db.ts'
 
 export type ChunkHit = {
   slug: string
@@ -58,7 +58,7 @@ const CANDIDATES = 20
 
 export async function hybridSearch(query: string, limit = 5) {
   const vector = await embedQuery(query)
-  const { rows } = await getPool().query(HYBRID_SQL, [
+  const { rows } = await readQuery(HYBRID_SQL, [
     query,
     toVector(vector),
     CANDIDATES,
@@ -102,8 +102,17 @@ let metaCache: Map<string, { topic: string; summary: string }> | undefined
 
 async function articleMeta() {
   if (!metaCache) {
-    const { rows } = await getPool().query('select slug, topic, summary from articles')
+    const { rows } = await readQuery('select slug, topic, summary from articles')
     metaCache = new Map(rows.map((r) => [r.slug, { topic: r.topic, summary: r.summary }]))
   }
   return metaCache
+}
+
+/** Every passage of one article, in order, for "ask about this article". */
+export async function articleChunks(slug: string): Promise<ChunkHit[]> {
+  const { rows } = await readQuery(
+    'select article_slug as slug, title, content from chunks where article_slug = $1 order by chunk_index',
+    [slug],
+  )
+  return rows.map((r) => ({ slug: r.slug, title: r.title, content: r.content, similarity: 1, score: 1 }))
 }
