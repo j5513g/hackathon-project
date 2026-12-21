@@ -32,7 +32,6 @@ export type AskReply = {
   citations: Citation[]
   articles: string[]
   disclaimer: string
-  searchSuggestions?: string
 }
 
 export class BusyError extends Error {}

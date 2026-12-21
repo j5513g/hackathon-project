@@ -23,7 +23,7 @@ function canFallBack(err: unknown) {
 }
 
 /** Calls the chat model. If that fails, tries the fallback model, then the first one again. */
-export async function generate(contents: Content[], options: GenerateContentConfig, retry = true) {
+export async function generate(contents: Content[], options: GenerateContentConfig) {
   client ??= new GoogleGenAI({ apiKey: config.geminiApiKey })
   const call = (model: string) =>
     client!.models.generateContent({
@@ -34,7 +34,7 @@ export async function generate(contents: Content[], options: GenerateContentConf
   try {
     return await call(config.chatModel)
   } catch (err) {
-    if (!retry || !canFallBack(err)) throw err
+    if (!canFallBack(err)) throw err
   }
   try {
     return await call(config.chatFallbackModel)

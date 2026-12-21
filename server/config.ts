@@ -4,6 +4,8 @@ export const EMBED_DIM = 768 // must match vector(768) in schema.sql
 export const config = {
   port: Number(process.env.PORT ?? 8787),
   host: process.env.HOST ?? '127.0.0.1',
+  /** Render sets RENDER=true. */
+  behindProxy: Boolean(process.env.RENDER),
   databaseUrl: process.env.DATABASE_URL ?? '',
   geminiApiKey: process.env.GEMINI_API_KEY ?? '',
   embedModel: process.env.GEMINI_EMBED_MODEL ?? 'gemini-embedding-001',

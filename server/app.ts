@@ -1,16 +1,25 @@
 import cors from '@fastify/cors'
 import rateLimit from '@fastify/rate-limit'
+import fastifyStatic from '@fastify/static'
 import Fastify from 'fastify'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { ask, type AskInput } from './ask.ts'
 import { config, missingConfig } from './config.ts'
 import { getPool } from './db.ts'
 import { isBusy } from './gemini.ts'
 import { hybridSearch } from './search.ts'
 
+const DIST_DIR = join(import.meta.dirname, '..', 'dist')
+
 export async function buildApp() {
   // Queries go in POST bodies, which Fastify doesn't log, so questions
   // never end up in server logs. Chat history stays in the browser.
-  const app = Fastify({ logger: { level: 'info' } })
+  const app = Fastify({
+    logger: { level: 'info' },
+    // Behind a host's proxy, rate limits need the visitor's address, not the proxy's.
+    trustProxy: config.behindProxy,
+  })
 
   if (config.corsOrigins.length) {
     await app.register(cors, { origin: config.corsOrigins, methods: ['GET', 'POST'] })
@@ -64,7 +73,7 @@ export async function buildApp() {
   app.post<{ Body: AskInput }>(
     '/api/ask',
     {
-      // Each question costs up to three Gemini calls.
+      // Each question costs at least two Gemini calls.
       config: { rateLimit: { max: 15, timeWindow: '1 minute' } },
       schema: {
         body: {
@@ -109,6 +118,24 @@ export async function buildApp() {
       }
     },
   )
+
+  // In production this server also serves the built site. In dev, Vite does.
+  if (existsSync(DIST_DIR)) {
+    await app.register(fastifyStatic, {
+      root: DIST_DIR,
+      cacheControl: false,
+      setHeaders: (res, path) => {
+        // Files in assets/ have a content hash in their name, so they never change.
+        res.header('cache-control', path.includes('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache')
+      },
+    })
+  }
+  app.setNotFoundHandler((req, reply) => {
+    // Page addresses like /topics are handled by React in the browser.
+    const isPage = req.method === 'GET' && !req.url.startsWith('/api/') && !req.url.startsWith('/assets/')
+    if (isPage && existsSync(DIST_DIR)) return reply.sendFile('index.html')
+    return reply.code(404).send({ error: 'Not found' })
+  })
 
   return app
 }

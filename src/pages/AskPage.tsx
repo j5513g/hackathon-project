@@ -10,8 +10,8 @@ export function AskPage() {
       <p className="kicker">Assistant</p>
       <h1>Ask</h1>
       <p className="lede">
-        Answers come from the articles on this site first, then from official{' '}
-        <Link to="/sources">.gov and .edu sources</Link>.
+        Answers come from the articles on this site first, then from the official{' '}
+        <Link to="/sources">sources they cite</Link>.
       </p>
       <Chat articleSlug={article?.slug} />
     </main>

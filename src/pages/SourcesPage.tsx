@@ -1,4 +1,3 @@
-import { allowlist } from '../content/allowlist.ts'
 import { Link } from 'react-router-dom'
 import { articles } from '../content/articles.ts'
 
@@ -8,14 +7,9 @@ export function SourcesPage() {
       <p className="kicker">Trust</p>
       <h1>Sources</h1>
       <p className="lede">
-        When an answer leaves the articles on this site, it stays inside this
-        allowlist.
+        When the assistant can’t answer from an article, it reads only the .gov and .edu pages listed here. Any other link
+        is extra reading, and the assistant never uses it.
       </p>
-      <ul className="source-list">
-        {allowlist.map((source) => (
-          <li key={source}>{source}</li>
-        ))}
-      </ul>
       <h2 className="section-gap">Sources used in the articles</h2>
       {articles.map((a) => (
         <section key={a.slug} className="source-group">

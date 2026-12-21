@@ -1,5 +1,6 @@
 // Runs the assistant on fixed questions and checks what kind of reply each gets.
-// Pass a kind to run part of the set: npm run eval:ask -- outside
+// npm run eval:ask -- outside    only one kind
+// npm run eval:ask -- articles   the 18 search questions; each must cite the expected article
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isAllowedUrl } from '../../src/content/allowlist.ts'
@@ -12,8 +13,15 @@ const CONCURRENCY = 2 // stays under Gemini's per-minute limits
 
 requireConfig()
 const only = process.argv[2]
-const all: Case[] = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'eval', 'ask-questions.json'), 'utf8'))
-const cases = all.filter((c) => !only || c.kind === only)
+const readCases = (file: string) => JSON.parse(readFileSync(join(import.meta.dirname, '..', 'eval', file), 'utf8'))
+const cases: Case[] =
+  only === 'articles'
+    ? readCases('questions.json').map((c: { question: string; expected: string }) => ({
+        question: c.question,
+        kind: 'site',
+        article: c.expected,
+      }))
+    : readCases('ask-questions.json').filter((c: Case) => !only || c.kind === only)
 const lines: string[] = []
 let passed = 0
 let next = 0

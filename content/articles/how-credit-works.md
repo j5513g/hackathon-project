@@ -10,7 +10,7 @@ sources:
   - title: 'Consumer Financial Protection Bureau, "Credit card contract definitions"'
     url: https://www.consumerfinance.gov/data-research/credit-card-data/know-you-owe-credit-cards/credit-card-contract-definitions/
   - title: 'Consumer Financial Protection Bureau, "Credit card key terms"'
-    url: https://www.consumerfinance.gov/language/cfpb-in-english/credit-card-key-terms/
+    url: https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms/
 related:
   - student-loans
   - money-scams
@@ -48,6 +48,6 @@ If you're thinking about your first student credit card, here are a few things t
 
 - Consumer Financial Protection Bureau, "What is a FICO score?": https://www.consumerfinance.gov/ask-cfpb/what-is-a-fico-score-en-1883/
 - Consumer Financial Protection Bureau, "Credit card contract definitions" (grace period, APR, minimum payment): https://www.consumerfinance.gov/data-research/credit-card-data/know-you-owe-credit-cards/credit-card-contract-definitions/
-- Consumer Financial Protection Bureau, "Credit card key terms": https://www.consumerfinance.gov/language/cfpb-in-english/credit-card-key-terms/
+- Consumer Financial Protection Bureau, "Credit card key terms": https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms/
 
 *This article is general information, not personal financial, tax or investment advice. Your situation is different from anyone else's. Check your own card terms, or talk to a licensed professional about your money.*

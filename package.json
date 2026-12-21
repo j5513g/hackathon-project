@@ -14,11 +14,13 @@
     "eval:search": "node --env-file-if-exists=.env server/scripts/eval-search.ts",
     "check:pages": "node server/scripts/check-pages.ts",
     "eval:ask": "node --env-file-if-exists=.env server/scripts/eval-ask.ts",
-    "test": "node --test \"server/**/*.test.ts\""
+    "test": "node --test \"server/**/*.test.ts\"",
+    "start": "node server/index.ts"
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
     "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
     "@google/genai": "^3.12.0",
     "fastify": "^5.12.10",
     "marked": "^18.4.2",
@@ -37,5 +39,8 @@
     "oxlint": "^1.97.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.3"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

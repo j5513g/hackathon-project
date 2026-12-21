@@ -13,8 +13,8 @@ Unspecified items use placeholders below. Replace them before the demo.
 | About | [Name], a student who codes as a hobby. [1–2 sentences on why.] |
 | Contact | [email or form URL] |
 | Photo | none |
-| GitHub | [repo URL] |
-| Host | free static host + free Node host (pick at step 6) |
+| GitHub | https://github.com/j5513g/hackathon-project |
+| Host | one free Render web service for the site and API (`render.yaml`) |
 | API framework | Fastify |
 | Reading level | `standard` on all six. No `simple` variants yet. |
 | Images | topic icons and hero are CSS/SVG placeholders |
@@ -44,6 +44,19 @@ Style: `content/style-guide.md`. Source of truth: the six pages under the Notion
 
 4. **Retrieval API.** Fastify. Supabase Postgres + pgvector + full-text. Chunk and embed with Gemini. Hybrid search must put the right article in the top 3. Chat history stays in the browser.
 
-5. **Answer and tutor modes.** If retrieval is weak, Gemini Google Search grounding limited in code to `.gov`, `.edu`, consumerfinance.gov, studentaid.gov, investor.gov, and labeled “outside the site.” Search grounding needs billing on the Gemini key; without it the assistant reads a checked list of official pages (`server/outside-pages.ts`). Every answer: disclaimer, citations, article cards when a site article was used. Refuse personalized financial, tax, or investment advice. Slide-out panel on every page plus `/ask`. **Dark mode:** follows the system setting, with a toggle in the nav saved in `localStorage`. Build it from the existing CSS color tokens (swap paper/ink, lighten accent and highlight to pass WCAG AA), and set it before first paint so the page doesn't flash.
+5. **Answer and tutor modes.** If retrieval is weak, read the `.gov` and `.edu` sources cited under the articles (enforced in code, no Google Search, no billing) and label the answer “outside the site.” Every answer: disclaimer, citations, article cards when a site article was used. Refuse personalized financial, tax, or investment advice. Slide-out panel on every page plus `/ask`. **Dark mode:** follows the system setting, with a toggle in the nav saved in `localStorage`. Build it from the existing CSS color tokens (swap paper/ink, lighten accent and highlight to pass WCAG AA), and set it before first paint so the page doesn't flash.
 
-6. **Check and demo.** 12–18 questions (2–3 per article) with an expected article. Record hit rate and whether citations match. Fix the worst misses. Check every page in light and dark mode. Deploy. Demo script: question the site can answer from an article, then one that falls back to an allowlisted source, then the “not personal advice” limit. About three minutes.
+6. **Check and demo.** 12–18 questions (2–3 per article) with an expected article. Record hit rate and whether citations match. Fix the worst misses. Check every page in light and dark mode. Deploy. Demo script: question the site can answer from an article, then one that falls back to an allowlisted source, then the “not personal advice” limit. About three minutes. Results: `docs/eval-results.md`. Script: `docs/demo-script.md`.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run api` + `npm run dev` | Run the API and the site locally (two terminals) |
+| `npm run ingest` | Reload the articles into the database. Run after editing an article. |
+| `npm run eval:search` | 18 questions: does search find the right article? |
+| `npm run eval:ask -- articles` | The same 18 through the assistant: does it cite the right article? |
+| `npm run eval:ask` | Outside sources, refusals and off-topic questions |
+| `npm run check:pages` | Are the official pages the articles cite still online? |
+| `npm test` | Allowlist and citation checks |
+| `npm run build` + `npm start` | Run it the way the host does, on port 8787 |

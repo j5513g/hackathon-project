@@ -8,7 +8,7 @@ sources:
   - title: "IRS, Publication 15 (Employer's Tax Guide)"
     url: https://www.irs.gov/publications/p15
   - title: "IRS, Tax Withholding Estimator"
-    url: https://www.irs.gov/individuals/irs-tax-withholding-estimator
+    url: https://www.irs.gov/individuals/tax-withholding-estimator
 related:
   - what-is-a-budget
 ---
@@ -35,6 +35,6 @@ Side income works differently. If you are paid as a freelancer, tutor or gig wor
 ## Sources
 
 - IRS, Publication 15 (Employer's Tax Guide), which covers withholding and payroll taxes: https://www.irs.gov/publications/p15
-- IRS, Tax Withholding Estimator: https://www.irs.gov/individuals/irs-tax-withholding-estimator
+- IRS, Tax Withholding Estimator: https://www.irs.gov/individuals/tax-withholding-estimator
 
 *This article is general information, not personal financial, tax or investment advice. Your situation is different from anyone else's. Check the current-year IRS instructions, or talk to a licensed tax professional about your return.*

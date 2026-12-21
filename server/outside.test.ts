@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { isAllowedUrl } from '../src/content/allowlist.ts'
 import { resolveCitations } from './citations.ts'
 import { outsidePages } from './outside-pages.ts'
-import { keepAllowedSegments } from './outside.ts'
+import { checkOutsideAnswer } from './outside.ts'
 
 test('allowlist accepts official hosts and rejects lookalikes', () => {
   for (const url of ['https://www.irs.gov/x', 'https://studentaid.gov', 'https://finaid.umich.edu/a'])
@@ -15,7 +15,8 @@ test('allowlist accepts official hosts and rejects lookalikes', () => {
     assert.equal(isAllowedUrl(url), false, url)
 })
 
-test('every curated page is on the allowlist, with unique ids', () => {
+test('outside pages are allowlisted article sources with unique ids', () => {
+  assert.ok(outsidePages.length > 0)
   assert.ok(outsidePages.every((p) => isAllowedUrl(p.url)))
   assert.equal(new Set(outsidePages.map((p) => p.id)).size, outsidePages.length)
 })
@@ -28,25 +29,19 @@ test('citations are merged, renumbered, and invalid ones dropped', () => {
   assert.deepEqual(r.citations.map((c) => c.url), ['/b', '/a'])
 })
 
-const text = 'Café limits exist.\nBlog claim here. Nobody sourced this.'
-const at = (s: string) => {
-  const startIndex = Buffer.from(text.slice(0, text.indexOf(s))).length
-  return { startIndex, endIndex: startIndex + Buffer.from(s).length }
-}
-const metadata = {
-  groundingChunks: [{ web: { title: 'irs.gov' } }, { web: { title: 'blog.com' } }],
-  groundingSupports: [
-    { segment: at('Café limits exist.'), groundingChunkIndices: [0, 1] },
-    { segment: at('Blog claim here.'), groundingChunkIndices: [1] },
-  ],
-}
+const irs = { title: 'IRS', url: 'https://www.irs.gov/a' }
+const aid = { title: 'Aid', url: 'https://studentaid.gov/b' }
 
-test('search answers keep only text backed by allowlisted pages', () => {
-  const r = keepAllowedSegments(text, metadata, ['https://www.irs.gov/a', 'https://blog.com/b'])
-  assert.equal(r?.text, 'Café limits exist. [1]')
-  assert.deepEqual(r?.citations.map((c) => c.url), ['https://www.irs.gov/a'])
+test('outside answers need pages that were opened and are allowlisted', () => {
+  assert.equal(checkOutsideAnswer('Fact [1].', [irs], [irs.url])?.citations[0].url, irs.url)
+  assert.equal(checkOutsideAnswer('Fact [1].', [irs], []), undefined)
+  assert.equal(checkOutsideAnswer('Fact [2].', [irs, aid], [irs.url]), undefined)
+  assert.equal(checkOutsideAnswer('Fact [1].', [irs], [irs.url, 'https://blog.com/x']), undefined)
+  assert.equal(checkOutsideAnswer('NOT_FOUND', [irs], [irs.url]), undefined)
 })
 
-test('search answers with no allowlisted source are dropped', () => {
-  assert.equal(keepAllowedSegments(text, metadata, [undefined, 'https://blog.com/b']), undefined)
+test('an outside answer without markers credits only the opened pages', () => {
+  const r = checkOutsideAnswer('Fact.', [irs, aid], [aid.url])
+  assert.equal(r?.text, 'Fact. [1]')
+  assert.deepEqual(r?.citations.map((c) => c.url), [aid.url])
 })

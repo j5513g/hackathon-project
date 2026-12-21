@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 const items = [
   'Every article cites a .gov source',
-  'Outside answers stay on an allowlist',
+  'Outside answers use only official sources',
   'Written for students',
   'No accounts',
   'General info, not personal advice',

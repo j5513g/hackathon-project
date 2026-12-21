@@ -3,6 +3,6 @@ export const site = {
   name: 'Money questions',
   contactLabel: '[email or form URL]',
   contactHref: '#',
-  githubLabel: '[repo URL]',
-  githubHref: '#',
+  githubLabel: 'GitHub',
+  githubHref: 'https://github.com/j5513g/hackathon-project',
 }

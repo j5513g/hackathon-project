@@ -880,12 +880,6 @@ textarea {
   border-color: var(--accent);
 }
 
-.search-suggestions {
-  width: 100%;
-  height: 60px;
-  border: 0;
-}
-
 .msg-reply > .reply-disclaimer {
   margin: 0;
   color: var(--muted);
