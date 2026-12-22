@@ -1,0 +1,331 @@
+/* ---------- Buttons: gold is reserved for primary actions ---------- */
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-5);
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 0.95rem / 1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 0.35s var(--ease-ui);
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--on-accent);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-ui);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:hover::before {
+  opacity: 0.1;
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+
+.button-secondary::before {
+  background: var(--ink);
+}
+
+.button-secondary:hover::before {
+  opacity: 0.06;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-ui);
+}
+
+a:hover .arrow,
+button:hover .arrow {
+  transform: translateX(4px);
+}
+
+.link-button {
+  padding: var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: 500 0.9rem var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+/* ---------- Chips (filters, toggles); selected = accent ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 0.875rem var(--font-body);
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-ui);
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.filters {
+  margin: var(--space-6) 0 var(--space-4);
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  position: relative;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Hover: lift, with the shadow fading in on its own layer */
+.card-link {
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-out-expo);
+}
+
+.card-link:hover,
+.card-link:focus-within {
+  transform: translateY(-4px);
+}
+
+.card-link:hover::after,
+.card-link:focus-within::after {
+  opacity: 1;
+}
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.article-card p {
+  margin: 0 0 var(--space-3);
+}
+
+.article-card .kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.article-card .topic-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.article-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Whole card is clickable */
+.article-card h3 a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.article-card .meta:last-child {
+  margin-top: auto;
+}
+
+.topic-icon {
+  flex: none;
+  color: var(--green);
+}
+
+/* ---------- Search ---------- */
+
+.search-form {
+  display: flex;
+  gap: var(--space-2);
+  max-width: 34rem;
+  margin: 0 0 var(--space-3);
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding-inline: var(--space-4);
+  border-radius: 999px;
+}
+
+.search-form .button {
+  min-height: 3rem;
+}
+
+/* ---------- Lists, notes ---------- */
+
+.source-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.source-list li {
+  margin: var(--space-2) 0;
+}
+
+.source-group {
+  margin-top: var(--space-5);
+}
+
+.disclaimer {
+  margin: var(--space-6) 0 0;
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Art ---------- */
+
+.coin-face,
+.art-coin {
+  fill: #e9b44c;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.coin-ring {
+  fill: none;
+  stroke: #1c2b24;
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.coin-sign,
+.art-stroke,
+.art-cent path {
+  fill: none;
+  stroke: #1c2b24;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.art-coin-side {
+  fill: #c9932f;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.art-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.art-barbs {
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+
+.art-feather {
+  fill: color-mix(in srgb, var(--green) 20%, var(--surface));
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.art-ink {
+  fill: color-mix(in srgb, var(--green) 35%, var(--surface));
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.art-ink-neck {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.art-float {
+  animation: drift 6s ease-in-out infinite alternate;
+}
+
+.art-float-2 {
+  animation-duration: 8s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(3px, -9px);
+  }
+}

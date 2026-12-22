@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useChat } from '../chat/context.ts'
+import { ComparisonTable } from '../components/ComparisonTable.tsx'
+import { comparisons } from '../content/comparisons.ts'
 import { ArticleCard } from '../components/ArticleCard.tsx'
 import { articleBySlug } from '../content/articles.ts'
 import { topicByName } from '../content/topics.ts'
@@ -31,12 +33,18 @@ export function ArticlePage() {
       </p>
       <h1>{article.title}</h1>
       <p className="meta">
-        {article.readingMinutes} min read · {article.reading_level} reading level
+        {article.readingMinutes} min read
       </p>
       <p className="lede">{article.summary}</p>
 
       {/* Body HTML comes from our own markdown files in content/articles. */}
       <div className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
+
+      {comparisons
+        .filter((c) => c.articles.some((a) => a.slug === article.slug))
+        .map((c) => (
+          <ComparisonTable key={c.title} comparison={c} currentSlug={article.slug} />
+        ))}
 
       <button type="button" className="button" onClick={() => setPanelOpen(true)}>
         Ask about this article

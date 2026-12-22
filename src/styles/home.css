@@ -1,0 +1,232 @@
+/* ---------- Hero: off-center, the art sits lower in a ledger frame ---------- */
+
+.hero {
+  align-items: center;
+  padding-top: var(--space-4);
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.12em;
+}
+
+.hero .lede {
+  margin-bottom: var(--space-6);
+}
+
+.hero-hints a {
+  color: var(--ink);
+}
+
+.hero-figure {
+  margin: 0;
+}
+
+.ledger {
+  position: relative;
+  padding: var(--space-6) var(--space-5) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, var(--line) 27px 28px),
+    var(--surface);
+  transform: rotate(1.5deg);
+}
+
+.ledger::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--space-6);
+  width: 1px;
+  background: color-mix(in srgb, #c0504d 45%, transparent);
+}
+
+.hero-art {
+  width: 100%;
+  overflow: visible;
+}
+
+.ledger figcaption {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-style: italic;
+  text-align: right;
+}
+
+@media (min-width: 52rem) {
+  .hero-copy {
+    grid-column: 1 / span 7;
+  }
+  .hero-figure {
+    grid-column: 9 / span 4;
+    margin-top: var(--space-9);
+  }
+}
+
+@media (max-width: 51.99rem) {
+  .hero-figure {
+    max-width: 22rem;
+    justify-self: center;
+  }
+}
+
+/* ---------- Section heads ---------- */
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+.section-head a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Topics: staggered bento ---------- */
+
+.bento {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: 11rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.topic-card .topic-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: auto;
+}
+
+.topic-name {
+  margin-top: var(--space-5);
+  font: 600 var(--step-2) / 1.1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.topic-card .meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+  .bento > :nth-child(1),
+  .bento > :nth-child(4) {
+    grid-column: span 8;
+  }
+  .bento > :nth-child(2),
+  .bento > :nth-child(3) {
+    grid-column: span 4;
+  }
+  .bento > :nth-child(5),
+  .bento > :nth-child(6) {
+    grid-column: span 6;
+  }
+  .bento > :nth-child(1) .topic-card {
+    background: color-mix(in srgb, var(--green) 9%, var(--surface));
+  }
+}
+
+/* ---------- Split sections: 4 / 8 ---------- */
+
+.split-intro p:not(.kicker) {
+  color: var(--muted);
+}
+
+.split-intro a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (min-width: 52rem) {
+  .split-intro {
+    grid-column: 1 / span 4;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h, 4rem) + var(--space-5));
+  }
+  .split-body {
+    grid-column: 6 / span 7;
+  }
+  .split-reverse .split-intro {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+  }
+  .split-reverse .split-body {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+}
+
+/* ---------- "Start here": numbered editorial list ---------- */
+
+.index-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.index-row {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.index-num {
+  font: 600 var(--step-2) / 1 var(--font-display);
+  color: var(--muted);
+}
+
+.index-title {
+  display: block;
+  margin-bottom: var(--space-2);
+  font: 600 var(--step-2) / 1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.index-row .kicker {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.index-row .meta {
+  display: block;
+}
+
+.index-row .arrow {
+  font-size: var(--step-2);
+  line-height: 1;
+}
+
+.index-row:hover .index-title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}

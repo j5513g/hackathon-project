@@ -7,8 +7,10 @@ export type Comparison = {
   articles: { slug: string; label: string }[]
 }
 
-export function ComparisonTable({ comparison }: { comparison: Comparison }) {
-  const { title, columns, rows, articles } = comparison
+export function ComparisonTable({ comparison, currentSlug }: { comparison: Comparison; currentSlug?: string }) {
+  const { title, columns, rows } = comparison
+  // On an article page, only link to the other articles.
+  const articles = comparison.articles.filter((a) => a.slug !== currentSlug)
   return (
     <section className="card comparison">
       <h3>{title}</h3>
@@ -30,15 +32,17 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
           ))}
         </tbody>
       </table>
-      <p className="meta">
-        Read more:{' '}
-        {articles.map((a, i) => (
-          <span key={a.slug}>
-            {i > 0 && ', '}
-            <Link to={`/articles/${a.slug}`}>{a.label}</Link>
-          </span>
-        ))}
-      </p>
+      {articles.length > 0 && (
+        <p className="meta">
+          Read more:{' '}
+          {articles.map((a, i) => (
+            <span key={a.slug}>
+              {i > 0 && ', '}
+              <Link to={`/articles/${a.slug}`}>{a.label}</Link>
+            </span>
+          ))}
+        </p>
+      )}
     </section>
   )
 }

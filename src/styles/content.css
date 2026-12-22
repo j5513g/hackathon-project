@@ -1,0 +1,147 @@
+/* ---------- Calculator ---------- */
+
+.calculator {
+  padding: var(--space-6);
+}
+
+.calc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.calc-head h3 {
+  margin: 0;
+}
+
+.calc-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.calc-fields label,
+.level-filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+/* The bar is the interest color; the principal part scales over it */
+.calc-bar {
+  position: relative;
+  height: 14px;
+  margin-bottom: var(--space-2);
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 75%, var(--surface));
+}
+
+.calc-bar-principal {
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.calc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.swatch-principal {
+  background: var(--green);
+}
+
+.swatch-interest {
+  margin-left: var(--space-3);
+  background: color-mix(in srgb, var(--accent) 75%, var(--surface));
+}
+
+.calc-result {
+  margin-bottom: var(--space-2);
+  font-size: var(--step-1);
+}
+
+.calc-result strong {
+  font: 700 var(--step-3) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Article page ---------- */
+
+.prose {
+  margin: var(--space-7) 0;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.prose p,
+.prose ul {
+  margin: 0 0 var(--space-5);
+}
+
+.prose li {
+  margin: var(--space-2) 0;
+}
+
+.comparison {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-5);
+}
+
+.comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.comparison th,
+.comparison td {
+  padding: var(--space-3) var(--space-2);
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+
+.comparison thead th {
+  border-top: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+
+.comparison thead td {
+  border-top: 0;
+}
+
+.comparison tbody th {
+  width: 28%;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.comparison .meta {
+  margin: var(--space-3) 0 0;
+}
+
+.article-sources,
+.related {
+  margin-top: var(--space-8);
+}

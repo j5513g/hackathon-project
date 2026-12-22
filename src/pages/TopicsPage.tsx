@@ -1,12 +1,11 @@
 import { useSearchParams } from 'react-router-dom'
 import { ArticleCard } from '../components/ArticleCard.tsx'
-import { articles, readingLevels } from '../content/articles.ts'
+import { articles } from '../content/articles.ts'
 import { topicById, topics } from '../content/topics.ts'
 
 export function TopicsPage() {
   const [params, setParams] = useSearchParams()
   const topic = topicById(params.get('topic') ?? '')
-  const level = readingLevels.includes(params.get('level') ?? '') ? params.get('level')! : ''
 
   function update(key: string, value: string) {
     const next = new URLSearchParams(params)
@@ -15,9 +14,7 @@ export function TopicsPage() {
     setParams(next, { replace: true })
   }
 
-  const shown = articles.filter(
-    (a) => (!topic || a.topic === topic.name) && (!level || a.reading_level === level),
-  )
+  const shown = articles.filter((a) => !topic || a.topic === topic.name)
 
   return (
     <main className="page wide">
@@ -41,17 +38,6 @@ export function TopicsPage() {
             </button>
           ))}
         </div>
-        <label className="level-filter">
-          Reading level
-          <select value={level} onChange={(e) => update('level', e.target.value)}>
-            <option value="">All levels</option>
-            {readingLevels.map((l) => (
-              <option key={l} value={l}>
-                {l}
-              </option>
-            ))}
-          </select>
-        </label>
       </div>
 
       <p className="meta" aria-live="polite">

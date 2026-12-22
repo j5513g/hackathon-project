@@ -1,0 +1,88 @@
+/* Design tokens. Color follows 60-30-10:
+   60 neutral (paper, surface), 30 structural (ink, green), 10 accent (gold:
+   primary CTAs and active states only). */
+
+/* Metric-matched fallback so Inter swapping in doesn't shift the layout */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* 60: neutral */
+  --paper: #f5f1e8;
+  --surface: #fbf8f1;
+  /* 30: structural */
+  --ink: #1c2b24;
+  --structure: #1c2b24; /* bands: trust bar, footer */
+  --on-structure: #f5f1e8;
+  --green: #2a7554; /* links, icons, data */
+  /* 10: accent */
+  --accent: #e9b44c;
+  --on-accent: #1c2b24;
+
+  --muted: color-mix(in srgb, var(--ink) 70%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 28%, transparent);
+  --link: var(--green);
+  /* kept for older names */
+  --highlight: var(--accent);
+
+  --marquee-bg: var(--structure);
+  --band-text: var(--on-structure);
+
+  /* Type */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+  --step-4: clamp(2.25rem, 1.7rem + 2.4vw, 3.25rem);
+  --step-5: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
+  --tracking-tight: -0.03em;
+
+  /* Space: 4px scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 5rem;
+  --space-10: 8rem;
+  --section-gap: clamp(var(--space-8), 8vw, 6rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --wide: 76rem;
+  --measure: 44rem;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 18px 40px -24px rgb(28 43 36 / 0.45);
+
+  /* Motion (transform and opacity only) */
+  --ease-ui: cubic-bezier(0.8, 0.05, 0.2, 0.95);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #121b16;
+  --surface: #18241e;
+  --ink: #f5f1e8;
+  --structure: #0b120e;
+  --on-structure: #f5f1e8;
+  --green: #7fd1a8;
+  --accent: #f0c673;
+  --on-accent: #121b16;
+  --shadow: 0 18px 40px -24px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}

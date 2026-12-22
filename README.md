@@ -1,4 +1,4 @@
-# Money questions (placeholder name)
+# Cents & Sensibility
 
 Student finance site. Six articles, one per topic. Answers come from those articles first, then an allowlist. No accounts. Not personal advice.
 
@@ -8,7 +8,7 @@ Site details:
 
 | Item | Value |
 | --- | --- |
-| Site name | Money questions |
+| Site name | Cents & Sensibility |
 | Domain | localhost |
 | About | Jia: computer science, finance and educational access |
 | Contact | none; Instagram link planned (`instagramHref` in `src/site.ts`) |
@@ -17,7 +17,7 @@ Site details:
 | Host | one free Render web service for the site and API (`render.yaml`) |
 | API framework | Fastify |
 | Reading level | `standard` on all six. No `simple` variants yet. |
-| Images | topic icons and hero are CSS/SVG placeholders |
+| Images | original SVGs in `src/components/Art.tsx` (cent coin logo, quill and coins hero, dividers); topic icons in `TopicIcon.tsx` |
 
 ## Corpus
 
@@ -40,7 +40,7 @@ Style: `content/style-guide.md`. Source of truth: the six pages under the Notion
 
 2. **App shell.** Vite + React + TypeScript. Routes: `/`, `/topics`, `/articles/:slug`, `/search`, `/ask`, `/about`, `/sources`. Nav: Topics, Ask, Search, About. Footer: Sources, Disclaimer, GitHub (Instagram once it exists). Palette and fonts from the Notion doc (paper `#f5f1e8`, ink `#1c2b24`, accent `#2f7d5b`, highlight `#e9b44c`, Fraunces + Inter).
 
-3. **Pages from local articles.** Home: headline “money questions, answered.”, search, Ask button, compound-interest calculator (default $10,000 at 5%, monthly, matching article 5), six topic cards, three comparison tables (credit vs debit, federal vs private loan, saving vs investing), three featured cards (budget, credit, scams), trust strip. Topics: filter by the six topics (reading-level filter stays, only `standard` exists). Article page: title, reading time, summary, body, sources, related, “ask about this article.”
+3. **Pages from local articles.** Home: headline “money questions, answered.”, search, compound-interest and loan calculators (compound default $10,000 at 5%, monthly, matching article 5), six topic cards, three featured cards (budget, credit, scams), trust strip under the nav (home only), Ask band. Comparison tables (credit vs debit, federal vs private loan, saving vs investing) sit on the matching article pages. Topics: filter by the six topics. Article page: title, reading time, summary, body, sources, related, “ask about this article.”
 
 4. **Retrieval API.** Fastify. Supabase Postgres + pgvector + full-text. Chunk and embed with Gemini. Hybrid search must put the right article in the top 3. Chat history stays in the browser.
 
