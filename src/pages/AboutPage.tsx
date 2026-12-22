@@ -4,7 +4,8 @@ export function AboutPage() {
       <p className="kicker">About</p>
       <h1>Who built this</h1>
       <p className="lede">
-        [Name], a student who codes as a hobby. [1–2 sentences on why.]
+        I’m Jia, a student who loves computer science and finance. I built Money questions because clear, trustworthy
+        answers about money shouldn’t depend on which school you go to or who happened to teach you.
       </p>
     </main>
   )

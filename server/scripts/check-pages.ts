@@ -1,19 +1,19 @@
-// Checks, in parallel, that every official page the articles cite still loads.
+// Checks, in parallel, that every page in the assistant's library still loads.
 import { isAllowedUrl } from '../../src/content/allowlist.ts'
-import { outsidePages } from '../outside-pages.ts'
+import { loadKnowledgeSources } from '../articles.ts'
 
 const results = await Promise.all(
-  outsidePages.map(async (page) => {
+  loadKnowledgeSources().map(async (page) => {
     try {
-      const res = await fetch(page.url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) })
-      const title = (await res.text()).match(/<title[^>]*>([^<]*)/i)?.[1].trim().slice(0, 70) ?? ''
+      const res = await fetch(page.url, { signal: AbortSignal.timeout(15000) })
       // A dead page often redirects to the site's homepage.
       const wentHome = new URL(res.url).pathname === '/'
-      return { ok: res.ok && isAllowedUrl(res.url) && !wentHome, line: `${res.status} ${page.id}: ${title}${res.url === page.url ? '' : ` -> ${res.url}`}` }
+      const moved = res.url === page.url ? '' : ` -> ${res.url}`
+      return { ok: res.ok && isAllowedUrl(res.url) && !wentHome, line: `${res.status} ${page.url}${moved}` }
     } catch (err) {
-      return { ok: false, line: `ERR ${page.id}: ${(err as Error).message}` }
+      return { ok: false, line: `ERR ${page.url}: ${(err as Error).message}` }
     }
   }),
 )
-for (const r of results) console.log(r.ok ? 'ok  ' : 'FAIL', r.line)
+for (const r of results.sort((a, b) => Number(a.ok) - Number(b.ok))) console.log(r.ok ? 'ok  ' : 'FAIL', r.line)
 if (results.some((r) => !r.ok)) process.exitCode = 1

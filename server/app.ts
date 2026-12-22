@@ -73,7 +73,7 @@ export async function buildApp() {
   app.post<{ Body: AskInput }>(
     '/api/ask',
     {
-      // Each question costs at least two Gemini calls.
+      // Each question costs one Gemini call and a search.
       config: { rateLimit: { max: 15, timeWindow: '1 minute' } },
       schema: {
         body: {

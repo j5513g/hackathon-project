@@ -15,19 +15,23 @@
     "check:pages": "node server/scripts/check-pages.ts",
     "eval:ask": "node --env-file-if-exists=.env server/scripts/eval-ask.ts",
     "test": "node --test \"server/**/*.test.ts\"",
-    "start": "node server/index.ts"
+    "start": "node server/index.ts",
+    "ingest:sources": "node --env-file-if-exists=.env server/scripts/ingest-sources.ts"
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
     "@fastify/rate-limit": "^11.3.1",
     "@fastify/static": "^11.0.0",
     "@google/genai": "^3.12.0",
+    "@mozilla/readability": "^0.6.0",
     "fastify": "^5.12.10",
+    "linkedom": "^0.18.15",
     "marked": "^18.4.2",
     "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
+    "robots-parser": "^3.1.2",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
@@ -37,6 +41,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
+    "puppeteer-core": "^26.3.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.3"
   },

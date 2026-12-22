@@ -1,5 +1,5 @@
-// Shared by the Sources page and the server, which enforces it on every
-// outside source.
+// Which sites may go in the assistant's library (content/knowledge-sources.yaml
+// and article sources). Enforced when the library is built.
 export const allowlist = ['.gov', '.edu', 'consumerfinance.gov', 'studentaid.gov', 'investor.gov']
 
 export function isAllowedUrl(value: string) {

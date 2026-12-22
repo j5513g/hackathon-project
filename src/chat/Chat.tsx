@@ -10,7 +10,7 @@ const modes: { value: Mode; label: string; hint: string }[] = [
   { value: 'tutor', label: 'Tutor', hint: 'One idea at a time, with a question to check you got it.' },
 ]
 
-const examples = ['How do I start a budget?', 'Avalanche or snowball for paying off debt?', 'Subsidized vs unsubsidized loans?']
+const examples = ['How do I start a budget?', 'Avalanche or snowball for paying off debt?', 'What is a Roth IRA?']
 const articleExamples = ['Give me the key points of this article', 'Explain the hardest term in this article']
 
 export function Chat({ articleSlug }: { articleSlug?: string }) {
@@ -153,6 +153,20 @@ function Reply({ reply }: { reply: AskReply }) {
           <strong>{a.title}</strong>
         </Link>
       ))}
+      {reply.furtherReading && reply.furtherReading.length > 0 && (
+        <div className="further-reading">
+          <p className="meta">Learn more on the official site (not used for this answer):</p>
+          <ul>
+            {reply.furtherReading.map((l) => (
+              <li key={l.url}>
+                <a href={l.url} target="_blank" rel="noreferrer">
+                  {l.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p className="reply-disclaimer">
         {reply.disclaimer} <Link to="/sources#disclaimer">More</Link>
       </p>

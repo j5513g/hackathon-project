@@ -15,5 +15,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["server", "src/content/parse.ts", "src/content/allowlist.ts"]
+  "include": ["server", "src/content/parse.ts", "src/content/allowlist.ts", "src/content/knowledge.ts"]
 }

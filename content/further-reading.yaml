@@ -1,0 +1,31 @@
+# Link-only pages: shown as "Learn more" under an answer when a question
+# matches the description, but never read, downloaded or sent to the AI.
+# Use this for sites that block automated access or don't allow AI use.
+#
+# "about" is our own description of what the page covers; it's what the
+# question is matched against. After editing, run: npm run ingest:sources
+
+- title: 'Federal Student Aid, "Pell Grants"'
+  url: https://studentaid.gov/understand-aid/types/grants/pell
+  about: Federal Pell Grants for undergraduate students with financial need. Who qualifies, how much you can get, and applying through the FAFSA.
+- title: 'Federal Student Aid, "Subsidized and unsubsidized loans"'
+  url: https://studentaid.gov/understand-aid/types/loans/subsidized-unsubsidized
+  about: Direct Subsidized and Unsubsidized federal student loans. The difference between them, who pays the interest while you're in school, and borrowing limits.
+- title: 'Federal Student Aid, "Repayment plans"'
+  url: https://studentaid.gov/manage-loans/repayment/plans
+  about: Ways to repay federal student loans after school, including standard and income-driven repayment plans, and how monthly payments are set.
+- title: 'Federal Student Aid, "Work-study"'
+  url: https://studentaid.gov/understand-aid/types/work-study
+  about: Federal Work-Study, part-time jobs for students with financial need to help pay for college.
+- title: 'Federal Student Aid, "Federal vs. private loans"'
+  url: https://studentaid.gov/understand-aid/types/loans/federal-vs-private
+  about: How federal student loans compare with private student loans from banks and other lenders.
+- title: 'Federal Student Aid, "Loans"'
+  url: https://studentaid.gov/understand-aid/types/loans
+  about: Overview of federal student loan types, including Direct Subsidized, Direct Unsubsidized and Direct PLUS loans for parents and graduate students.
+- title: 'Federal Student Aid, "Filling out the FAFSA"'
+  url: https://studentaid.gov/apply-for-aid/fafsa/filling-out
+  about: How to fill out and submit the FAFSA, the Free Application for Federal Student Aid, to apply for grants, work-study and federal loans.
+- title: 'Investopedia, "The 50/30/20 budget rule"'
+  url: https://www.investopedia.com/ask/answers/022916/what-502030-budget-rule.asp
+  about: The 50/30/20 budgeting rule, which splits after-tax income into needs, wants and savings.

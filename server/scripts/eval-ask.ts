@@ -8,8 +8,10 @@ import { ask, type AskInput } from '../ask.ts'
 import { requireConfig } from '../config.ts'
 import { closePool } from '../db.ts'
 
-type Case = AskInput & { kind: string; article?: string }
-const CONCURRENCY = 2 // stays under Gemini's per-minute limits
+/** link: part of the further-reading URL expected; '' means no links should show. */
+type Case = AskInput & { kind: string; article?: string; link?: string }
+// The free tier allows 15 chat requests a minute per model, so questions are spaced out.
+const GAP_MS = Number(process.env.EVAL_GAP_MS ?? 4500)
 
 requireConfig()
 const only = process.argv[2]
@@ -29,7 +31,8 @@ let next = 0
 async function worker() {
   while (next < cases.length) {
     const i = next++
-    const { kind, article, ...input } = cases[i]
+    const { kind, article, link, ...input } = cases[i]
+    if (i > 0) await new Promise((r) => setTimeout(r, GAP_MS))
     const started = Date.now()
     try {
       const r = await ask(input)
@@ -37,16 +40,17 @@ async function worker() {
         r.kind === kind &&
         (!article || r.articles.includes(article)) &&
         (kind !== 'outside' || (r.citations.length > 0 && r.citations.every((c) => isAllowedUrl(c.url)))) &&
+        (link === undefined || (link ? r.furtherReading.some((l) => l.url.includes(link)) : r.furtherReading.length === 0)) &&
         (input.mode !== 'tutor' || r.text.includes('Your turn:')) &&
         r.disclaimer.length > 0
       if (ok) passed++
-      lines[i] = `${ok ? 'ok  ' : 'FAIL'} [${r.kind}] ${input.question} (${Date.now() - started} ms)\n${r.text}\n  sources: ${r.citations.map((c) => c.url).join(', ')}\n`
+      lines[i] = `${ok ? 'ok  ' : 'FAIL'} [${r.kind}] ${input.question} (${Date.now() - started} ms)\n${r.text}\n  sources: ${r.citations.map((c) => c.url).join(', ')}\n  learn more: ${r.furtherReading.map((l) => l.url).join(', ')}\n`
     } catch (err) {
       lines[i] = `FAIL [error] ${input.question}: ${String((err as Error).message).slice(0, 200)}\n`
     }
   }
 }
-await Promise.all(Array.from({ length: CONCURRENCY }, worker))
+await worker()
 console.log(lines.join('\n'))
 console.log(`Passed ${passed}/${cases.length}`)
 await closePool()

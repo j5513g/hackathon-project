@@ -2,16 +2,16 @@
 
 Student finance site. Six articles, one per topic. Answers come from those articles first, then an allowlist. No accounts. Not personal advice.
 
-Unspecified items use placeholders below. Replace them before the demo.
+Site details:
 
-## Placeholders
+## Details
 
-| Item | Value for now |
+| Item | Value |
 | --- | --- |
 | Site name | Money questions |
 | Domain | localhost |
-| About | [Name], a student who codes as a hobby. [1–2 sentences on why.] |
-| Contact | [email or form URL] |
+| About | Jia: computer science, finance and educational access |
+| Contact | none; Instagram link planned (`instagramHref` in `src/site.ts`) |
 | Photo | none |
 | GitHub | https://github.com/j5513g/hackathon-project |
 | Host | one free Render web service for the site and API (`render.yaml`) |
@@ -38,13 +38,13 @@ Style: `content/style-guide.md`. Source of truth: the six pages under the Notion
 
 1. **Content files.** Copy the six Notion articles into `content/articles/*.md` with frontmatter: `title`, `slug`, `topic`, `reading_level`, `summary`, `sources`, `related`. Keep each disclaimer. Confirm each has a `.gov` or `.edu` source (all six do).
 
-2. **App shell.** Vite + React + TypeScript. Routes: `/`, `/topics`, `/articles/:slug`, `/search`, `/ask`, `/about`, `/sources`. Nav: Topics, Ask, Search, About. Footer: Sources, Disclaimer, [contact], [GitHub]. Palette and fonts from the Notion doc (paper `#f5f1e8`, ink `#1c2b24`, accent `#2f7d5b`, highlight `#e9b44c`, Fraunces + Inter).
+2. **App shell.** Vite + React + TypeScript. Routes: `/`, `/topics`, `/articles/:slug`, `/search`, `/ask`, `/about`, `/sources`. Nav: Topics, Ask, Search, About. Footer: Sources, Disclaimer, GitHub (Instagram once it exists). Palette and fonts from the Notion doc (paper `#f5f1e8`, ink `#1c2b24`, accent `#2f7d5b`, highlight `#e9b44c`, Fraunces + Inter).
 
 3. **Pages from local articles.** Home: headline “money questions, answered.”, search, Ask button, compound-interest calculator (default $10,000 at 5%, monthly, matching article 5), six topic cards, three comparison tables (credit vs debit, federal vs private loan, saving vs investing), three featured cards (budget, credit, scams), trust strip. Topics: filter by the six topics (reading-level filter stays, only `standard` exists). Article page: title, reading time, summary, body, sources, related, “ask about this article.”
 
 4. **Retrieval API.** Fastify. Supabase Postgres + pgvector + full-text. Chunk and embed with Gemini. Hybrid search must put the right article in the top 3. Chat history stays in the browser.
 
-5. **Answer and tutor modes.** If retrieval is weak, read the `.gov` and `.edu` sources cited under the articles (enforced in code, no Google Search, no billing) and label the answer “outside the site.” Every answer: disclaimer, citations, article cards when a site article was used. Refuse personalized financial, tax, or investment advice. Slide-out panel on every page plus `/ask`. **Dark mode:** follows the system setting, with a toggle in the nav saved in `localStorage`. Build it from the existing CSS color tokens (swap paper/ink, lighten accent and highlight to pass WCAG AA), and set it before first paint so the page doesn't flash.
+5. **Answer and tutor modes.** If the articles don't answer it, answer from a pre-built library of official pages (RAG, no live browsing): every allowlisted source cited under the articles plus `content/knowledge-sources.yaml`, fetched, chunked and embedded by `npm run ingest:sources`. Label those answers “outside the site.” Every answer: disclaimer, citations, article cards when a site article was used. Refuse personalized financial, tax, or investment advice. Slide-out panel on every page plus `/ask`. **Dark mode:** follows the system setting, with a toggle in the nav saved in `localStorage`. Build it from the existing CSS color tokens (swap paper/ink, lighten accent and highlight to pass WCAG AA), and set it before first paint so the page doesn't flash.
 
 6. **Check and demo.** 12–18 questions (2–3 per article) with an expected article. Record hit rate and whether citations match. Fix the worst misses. Check every page in light and dark mode. Deploy. Demo script: question the site can answer from an article, then one that falls back to an allowlisted source, then the “not personal advice” limit. About three minutes. Results: `docs/eval-results.md`. Script: `docs/demo-script.md`.
 
@@ -54,9 +54,10 @@ Style: `content/style-guide.md`. Source of truth: the six pages under the Notion
 | --- | --- |
 | `npm run api` + `npm run dev` | Run the API and the site locally (two terminals) |
 | `npm run ingest` | Reload the articles into the database. Run after editing an article. |
+| `npm run ingest:sources` | Rebuild the assistant's library (article sources plus `content/knowledge-sources.yaml`) and the link-only list (`content/further-reading.yaml`). Skips unchanged pages. |
 | `npm run eval:search` | 18 questions: does search find the right article? |
 | `npm run eval:ask -- articles` | The same 18 through the assistant: does it cite the right article? |
 | `npm run eval:ask` | Outside sources, refusals and off-topic questions |
-| `npm run check:pages` | Are the official pages the articles cite still online? |
+| `npm run check:pages` | Are the library's pages still online? |
 | `npm test` | Allowlist and citation checks |
 | `npm run build` + `npm start` | Run it the way the host does, on port 8787 |

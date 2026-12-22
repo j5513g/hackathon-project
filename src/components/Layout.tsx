@@ -52,10 +52,14 @@ export function Layout() {
             Sources
           </NavLink>
           <NavLink to="/sources#disclaimer">Disclaimer</NavLink>
-          <a href={site.contactHref}>{site.contactLabel}</a>
           <a href={site.githubHref} target="_blank" rel="noreferrer">
-            {site.githubLabel}
+            GitHub
           </a>
+          {site.instagramHref && (
+            <a href={site.instagramHref} target="_blank" rel="noreferrer">
+              Instagram
+            </a>
+          )}
         </footer>
         <ChatPanel />
       </div>

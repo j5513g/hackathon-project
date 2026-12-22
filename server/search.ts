@@ -22,43 +22,49 @@ export type ArticleHit = {
 
 // Reciprocal rank fusion of full-text and vector rankings.
 // Full-text ORs the query words, so natural questions still match.
-const HYBRID_SQL = `
+// The table and key column come from TABLES below, never from input.
+const hybridSql = (table: string, key: string) => `
 with q as (
   select to_tsquery('english', replace(plainto_tsquery('english', $1)::text, '&', '|')) as tsq
 ),
 fts as (
   select c.id, row_number() over (order by ts_rank_cd(c.fts, q.tsq) desc) as rank
-  from chunks c, q
+  from ${table} c, q
   where c.fts @@ q.tsq
   order by rank
   limit $3
 ),
 sem as (
   select c.id, row_number() over (order by c.embedding <=> $2::vector) as rank
-  from chunks c
+  from ${table} c
   order by c.embedding <=> $2::vector
   limit $3
 )
-select c.article_slug as slug,
+select c.${key} as slug,
        c.title,
        c.content,
        1 - (c.embedding <=> $2::vector) as similarity,
        coalesce(1.0 / ($4 + fts.rank), 0) * $5 + coalesce(1.0 / ($4 + sem.rank), 0) * $6 as score
 from fts
 full outer join sem on fts.id = sem.id
-join chunks c on c.id = coalesce(fts.id, sem.id)
+join ${table} c on c.id = coalesce(fts.id, sem.id)
 order by score desc
 limit $3
 `
+
+const TABLES = {
+  articles: hybridSql('chunks', 'article_slug'),
+  /** For library passages, "slug" holds the page URL. */
+  sources: hybridSql('source_chunks', 'source_url'),
+}
 
 const RRF_K = 50
 const FULL_TEXT_WEIGHT = 1
 const SEMANTIC_WEIGHT = 1.5
 const CANDIDATES = 20
 
-export async function hybridSearch(query: string, limit = 5) {
-  const vector = await embedQuery(query)
-  const { rows } = await readQuery(HYBRID_SQL, [
+async function searchChunks(table: keyof typeof TABLES, query: string, vector: number[]): Promise<ChunkHit[]> {
+  const { rows } = await readQuery(TABLES[table], [
     query,
     toVector(vector),
     CANDIDATES,
@@ -66,13 +72,22 @@ export async function hybridSearch(query: string, limit = 5) {
     FULL_TEXT_WEIGHT,
     SEMANTIC_WEIGHT,
   ])
-  const chunks: ChunkHit[] = rows.map((r) => ({
+  return rows.map((r) => ({
     slug: r.slug,
     title: r.title,
     content: r.content,
     similarity: Number(r.similarity),
     score: Number(r.score),
   }))
+}
+
+/** Passages from the assistant's library of official pages. */
+export async function searchSources(query: string, vector?: number[]) {
+  return searchChunks('sources', query, vector ?? (await embedQuery(query)))
+}
+
+export async function hybridSearch(query: string, limit = 5, vector?: number[]) {
+  const chunks = await searchChunks('articles', query, vector ?? (await embedQuery(query)))
 
   // Article score = its best chunk. Adding up chunks would favor longer articles.
   const meta = await articleMeta()
@@ -106,6 +121,15 @@ async function articleMeta() {
     metaCache = new Map(rows.map((r) => [r.slug, { topic: r.topic, summary: r.summary }]))
   }
   return metaCache
+}
+
+/** Link-only pages whose description matches the question. */
+export async function searchReadingLinks(vector: number[], limit = 2) {
+  const { rows } = await readQuery(
+    'select url, title, 1 - (embedding <=> $1::vector) as similarity from reading_links order by embedding <=> $1::vector limit $2',
+    [toVector(vector), limit],
+  )
+  return rows.map((r) => ({ title: r.title as string, url: r.url as string, similarity: Number(r.similarity) }))
 }
 
 /** Every passage of one article, in order, for "ask about this article". */

@@ -1,14 +1,28 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { buildKnowledgeSources, parseReadingLinks } from '../src/content/knowledge.ts'
 import { markdownToText, parseArticleSource, type ParsedArticle } from '../src/content/parse.ts'
 
-const ARTICLES_DIR = join(import.meta.dirname, '..', 'content', 'articles')
+const CONTENT_DIR = join(import.meta.dirname, '..', 'content')
+const ARTICLES_DIR = join(CONTENT_DIR, 'articles')
 
 export function loadArticles(): ParsedArticle[] {
   return readdirSync(ARTICLES_DIR)
     .filter((f) => f.endsWith('.md'))
     .sort()
     .map((f) => parseArticleSource(f, readFileSync(join(ARTICLES_DIR, f), 'utf8')))
+}
+
+export function loadKnowledgeSources() {
+  // Pages listed as link-only are never fetched, even if an article cites them.
+  const linkOnly = new Set(loadReadingLinks().map((l) => l.url))
+  return buildKnowledgeSources(loadArticles(), readFileSync(join(CONTENT_DIR, 'knowledge-sources.yaml'), 'utf8')).filter(
+    (s) => !linkOnly.has(s.url),
+  )
+}
+
+export function loadReadingLinks() {
+  return parseReadingLinks(readFileSync(join(CONTENT_DIR, 'further-reading.yaml'), 'utf8'))
 }
 
 export type Chunk = { index: number; content: string }
@@ -29,13 +43,17 @@ export function chunkArticle(bodyMd: string): Chunk[] {
     if (prev?.endsWith(':') && block.startsWith('- ')) blocks[blocks.length - 1] = `${prev}\n${block}`
     else blocks.push(block)
   }
+  return chunkBlocks(blocks).map((md, index) => ({ index, content: markdownToText(md.replace(/^- /gm, '• ')) }))
+}
 
+/** Groups blocks into chunks of about TARGET_WORDS words, never splitting a block. */
+export function chunkBlocks(blocks: string[], target = TARGET_WORDS): string[] {
   const chunks: string[] = []
   let current: string[] = []
   let words = 0
   for (const block of blocks) {
     const n = wordCount(block)
-    if (current.length && words + n > TARGET_WORDS) {
+    if (current.length && words + n > target) {
       chunks.push(current.join('\n\n'))
       current = []
       words = 0
@@ -54,5 +72,5 @@ export function chunkArticle(bodyMd: string): Chunk[] {
     i = a - 1
   }
 
-  return chunks.map((md, index) => ({ index, content: markdownToText(md.replace(/^- /gm, '• ')) }))
+  return chunks
 }

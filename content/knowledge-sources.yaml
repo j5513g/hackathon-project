@@ -1,0 +1,52 @@
+# The assistant's library: official pages it can answer from when the six
+# articles don't cover a question. Every source cited under an article is
+# added automatically, so don't repeat those here.
+#
+# Rules: .gov or .edu (see src/content/allowlist.ts), and the site's
+# robots.txt must allow it. Sites that block automated access go in
+# further-reading.yaml as links instead. After editing, run: npm run ingest:sources
+
+- title: 'IRS, "Roth IRAs"'
+  url: https://www.irs.gov/retirement-plans/roth-iras
+- title: 'IRS, "IRA contribution limits"'
+  url: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits
+- title: 'IRS, "Do your taxes for free"'
+  url: https://www.irs.gov/e-file-do-your-taxes-for-free
+- title: 'IRS, "Check if you need to file a tax return"'
+  url: https://www.irs.gov/individuals/check-if-you-need-to-file-a-tax-return
+- title: 'IRS, "Education credits: AOTC and LLC"'
+  url: https://www.irs.gov/credits-deductions/individuals/education-credits-aotc-and-llc
+- title: 'IRS, "Federal income tax rates and brackets"'
+  url: https://www.irs.gov/filing/federal-income-tax-rates-and-brackets
+- title: 'Investor.gov, "Stocks"'
+  url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks
+- title: 'Investor.gov, "Bonds"'
+  url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds
+- title: 'Investor.gov, "Mutual funds"'
+  url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-funds-etfs/mutual-funds
+- title: 'Investor.gov, "Certificates of deposit (CDs)"'
+  url: https://www.investor.gov/introduction-investing/investing-basics/investment-products/certificates-deposit-cds
+- title: 'FDIC, "Understanding deposit insurance"'
+  url: https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance
+- title: 'CFPB, "What is a credit report?"'
+  url: https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-report-en-309/
+- title: 'CFPB, "What is a payday loan?"'
+  url: https://www.consumerfinance.gov/ask-cfpb/what-is-a-payday-loan-en-1567/
+- title: 'CFPB, "What is an overdraft?"'
+  url: https://www.consumerfinance.gov/ask-cfpb/what-is-an-overdraft-en-1035/
+- title: 'CFPB, "Bank accounts and services"'
+  url: https://www.consumerfinance.gov/consumer-tools/bank-accounts/
+- title: 'CFPB, "Auto loans"'
+  url: https://www.consumerfinance.gov/consumer-tools/auto-loans/
+- title: 'CFPB, "Credit cards key terms"'
+  url: https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms/
+- title: 'FTC, "Free credit reports"'
+  url: https://consumer.ftc.gov/articles/free-credit-reports
+- title: 'FTC, "What to know about identity theft"'
+  url: https://consumer.ftc.gov/articles/what-know-about-identity-theft
+- title: 'FTC, "What to know about cryptocurrency and scams"'
+  url: https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams
+- title: 'USA.gov, "Credit freezes"'
+  url: https://www.usa.gov/credit-freeze
+- title: 'Department of Labor, "Minimum wage"'
+  url: https://www.dol.gov/agencies/whd/minimum-wage

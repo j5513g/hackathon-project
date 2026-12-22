@@ -31,6 +31,7 @@ export type AskReply = {
   text: string
   citations: Citation[]
   articles: string[]
+  furtherReading?: { title: string; url: string }[]
   disclaimer: string
 }
 
